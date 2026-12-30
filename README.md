@@ -7,7 +7,7 @@ Le diable de Tasmanie est menacé par un cancer contagieux, qui se transmet par 
 
 Aujourd'hui, elles remplissent des fiches en papier et les recopient le soir dans une base de données. TrApp remplace ces fiches par une application sur tablette.
 
-> Projet de formation, conçu et développé seule. L'application n'est pas encore en service et son code n'est pas public : cette page la présente en images.
+> Projet de formation, conçu et développé seule. L'application n'est pas encore en service et son code n'est pas public : cette page la présente en images, avec un extrait.
 
 <p><img width="100%" alt="" src="docs/images/fil.svg" /></p>
 
@@ -51,6 +51,48 @@ Seules les captures validées entrent dans ses chiffres.
 | **Travailler toute une journée sans réseau** | Chaque tablette a sa propre base de données. Les changements sont échangés avec le serveur dès que la connexion revient. |
 | **Garder des données fiables** | La tablette vérifie la saisie tout de suite, et le serveur la vérifie à nouveau à l'arrivée. Une saisie refusée reste sur la tablette, avec un lien pour la corriger. |
 | **Protéger les données si une tablette est perdue** | La base de la tablette est chiffrée, et un administrateur peut couper l'accès au serveur du compte utilisé dessus. |
+
+<p><img width="100%" alt="" src="docs/images/fil.svg" /></p>
+
+## Un extrait du code
+
+Le réseau est revenu, mais le serveur ne répond pas encore. La tablette réessaie seule, en attendant de plus en plus longtemps. Après cinq nouveaux essais, elle s'arrête pour économiser la batterie, jusqu'au prochain changement de réseau.
+
+La règle :
+
+```csharp
+private static readonly TimeSpan[] Delays =
+[
+    TimeSpan.FromSeconds(10),
+    TimeSpan.FromSeconds(30),
+    TimeSpan.FromSeconds(60),
+    TimeSpan.FromMinutes(2),
+    TimeSpan.FromMinutes(5)
+];
+
+/// <summary>Gets how long to wait before the next attempt.</summary>
+/// <param name="failures">How many attempts have failed in a row, 1 or more.</param>
+/// <returns>The wait before the next attempt; null when the attempts are used up.</returns>
+/// <exception cref="ArgumentOutOfRangeException"><paramref name="failures"/> is less than 1.</exception>
+public static TimeSpan? DelayAfter(int failures)
+{
+    ArgumentOutOfRangeException.ThrowIfLessThan(failures, 1);
+
+    return failures <= Delays.Length ? Delays[failures - 1] : null;
+}
+```
+
+L'un de ses tests :
+
+```csharp
+[TestMethod]
+public void DelayAfter_ShouldGiveUpOnceTheRetriesAreUsedUp()
+{
+    Assert.IsNotNull(SyncRetryPolicy.DelayAfter(SyncRetryPolicy.MaxRetries));
+    Assert.IsNull(SyncRetryPolicy.DelayAfter(SyncRetryPolicy.MaxRetries + 1));
+    Assert.IsNull(SyncRetryPolicy.DelayAfter(1000));
+}
+```
 
 <p><img width="100%" alt="" src="docs/images/fil.svg" /></p>
 
