@@ -19,25 +19,22 @@ Aujourd'hui, elles remplissent des fiches en papier et les recopient le soir dan
 
 ## L'application en images
 
-### 1. Lucas, volontaire, saisit une capture
+### 1. Lucas, volontaire, saisit une capture sans réseau
 
-La puce de l'animal suffit pour retrouver son nom et ses anciennes mesures.
+La puce de l'animal suffit pour retrouver son nom et ses anciennes mesures. La capture est enregistrée sur la tablette, puis elle part toute seule quand le réseau revient.
 
-<img width="100%" alt="Le formulaire de capture, en six étapes. La puce a permis de retrouver l'animal Ash et ses trois captures précédentes." src="docs/images/formulaire.jpg" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/sans-reseau.jpg" />
+  <img width="100%" alt="Démonstration : hors ligne, Lucas ouvre un piège sur la carte, saisit la puce de l'animal et enregistre la capture. Au retour du réseau, elle est envoyée." src="docs/images/demo.webp" />
+</picture>
 
-### 2. Il n'a pas de réseau, la capture est quand même enregistrée
-
-Le bandeau indique « Offline » et une saisie en attente d'envoi. Elle part toute seule quand le réseau revient.
-
-<img width="100%" alt="La carte des pièges, hors ligne, avec le message Capture saved et une saisie en attente d'envoi" src="docs/images/sans-reseau.jpg" />
-
-### 3. Marie, superviseure, contrôle les saisies
+### 2. Marie, superviseure, contrôle les saisies
 
 Elle valide chaque capture, ou la rejette en expliquant pourquoi. Lucas peut alors la corriger.
 
 <img width="100%" alt="Le tableau de bord de la superviseure, avec trois captures à valider" src="docs/images/superviseure.jpg" />
 
-### 4. Emma, chercheuse, étudie les résultats
+### 3. Emma, chercheuse, étudie les résultats
 
 Seules les captures validées entrent dans ses chiffres.
 
